@@ -1,0 +1,2 @@
+sum(0,X)=X<=
+sum(s(Y),X)=s(sum(Y,X))<=

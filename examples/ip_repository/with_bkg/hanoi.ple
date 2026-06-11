@@ -1,0 +1,2 @@
+app(v,X)=X<=
+app(p(Y,X),Z)=p(app(Y,Z),X)<=

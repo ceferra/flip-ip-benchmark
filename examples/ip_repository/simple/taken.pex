@@ -1,0 +1,7 @@
+taken(0,p(v,a))=v,
+taken(0,p(v,b))=v,
+taken(s(0),p(v,a))=p(v,a),
+taken(s(0),p(p(v,b),a))=p(v,a),
+taken(s(0),p(p(v,a),b))=p(v,b),
+taken(s(s(0)),p(p(v,b),a))=p(p(v,b),a),
+taken(s(s(0)),p(p(p(v,c),b),a))=p(p(v,b),a)

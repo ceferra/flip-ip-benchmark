@@ -1,0 +1,7 @@
+switch(v)=v,
+switch(p(v,a))=p(v,a),
+switch(p(p(v,b),a))=p(p(v,a),b),
+switch(p(p(v,a),b))=p(p(v,b),a),
+switch(p(p(p(v,c),b),a))=p(p(p(v,c),a),b),
+switch(p(p(p(v,a),b),c))=p(p(p(v,a),c),b),
+switch(p(p(p(p(v,d),c),b),a))=p(p(p(p(v,c),d),a),b)

@@ -1,0 +1,6 @@
+eq(0,0)=false,
+eq(s(0),s(0))=false,
+eq(s(s(0)),s(s(0)))=false,
+eq(0,s(0))=true,
+eq(s(0),0)=true,
+eq(s(0),s(s(0)))=true

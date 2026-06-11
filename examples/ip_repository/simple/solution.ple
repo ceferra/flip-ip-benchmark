@@ -1,0 +1,4 @@
+evenpos(p(v,X0)) = evenpos(v)
+evenpos(v) = v
+evenpos(p(p(p(X0,X1),X2),X3)) = p(evenpos(X0),X2)
+evenpos(p(p(X0,X1),X2)) = evenpos(p(p(p(X0,X2),X1),X1))

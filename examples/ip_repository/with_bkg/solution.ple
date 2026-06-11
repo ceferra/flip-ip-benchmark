@@ -1,0 +1,6 @@
+shiftl(p(p(p(p(v,X0),X1),X2),X3)) = p(p(p(p(shiftl(v),X3),X0),X1),X2)
+shiftl(v) = v
+shiftl(p(p(p(X0,X1),X2),X3)) = p(p(p(shiftl(X0),X3),X1),X2)
+shiftl(p(X0,X1)) = p(shiftl(v),X1)
+shiftl(p(p(X0,X1),X2)) = app(X0,p(p(shiftl(X0),X2),X1))
+app(v,X) = X

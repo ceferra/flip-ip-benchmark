@@ -1,0 +1,4 @@
+*.o
+flip
+source/flip
+proaux.c.bak

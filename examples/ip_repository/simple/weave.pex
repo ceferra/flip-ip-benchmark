@@ -1,0 +1,5 @@
+weave(v,v)=v,
+weave(v,p(v,b))=p(v,b),
+weave(p(v,a),v)=p(v,a),
+weave(p(v,a),p(v,b))=p(p(v,b),a),
+weave(p(p(v,c),a),p(p(v,d),b))=p(p(p(p(v,d),c),b),a)

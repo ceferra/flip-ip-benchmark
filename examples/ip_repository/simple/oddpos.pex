@@ -1,0 +1,6 @@
+oddpos(v)=v,
+oddpos(p(v,a))=p(v,a),
+oddpos(p(p(v,b),a))=p(v,a),
+oddpos(p(p(v,a),b))=p(v,b),
+oddpos(p(p(p(v,c),b),a))=p(p(v,c),a),
+oddpos(p(p(p(p(v,d),c),b),a))=p(p(v,c),a)

@@ -1,0 +1,5 @@
+swap(v)=p(v,a),
+swap(p(v,a))=v,
+swap(p(p(v,b),a))=p(p(v,b),a),
+swap(p(p(p(v,c),b),a))=p(p(p(v,c),b),a),
+swap(p(p(p(p(v,d),c),b),a))=p(p(p(p(v,d),c),b),a)

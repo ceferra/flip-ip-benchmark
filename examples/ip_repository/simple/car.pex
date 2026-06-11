@@ -1,0 +1,8 @@
+car(p(v,a))=a,
+car(p(v,b))=b,
+car(p(v,c))=c,
+car(p(p(v,b),a))=a,
+car(p(p(v,a),b))=b,
+car(p(p(p(v,c),b),a))=a,
+car(p(p(p(v,a),b),c))=c,
+car(p(p(p(v,b),a),c))=c

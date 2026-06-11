@@ -1,0 +1,7 @@
+cdr(p(v,a))=v,
+cdr(p(v,b))=v,
+cdr(p(p(v,b),a))=p(v,b),
+cdr(p(p(v,a),b))=p(v,a),
+cdr(p(p(p(v,c),b),a))=p(p(v,c),b),
+cdr(p(p(p(v,a),b),c))=p(p(v,a),b),
+cdr(p(p(p(v,b),a),c))=p(p(v,b),a)

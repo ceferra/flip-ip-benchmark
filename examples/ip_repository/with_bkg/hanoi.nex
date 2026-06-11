@@ -1,0 +1,5 @@
+hanoi(0,a,b,c)=p(v,move(a,c)),
+hanoi(s(0),a,b,c)=v,
+hanoi(s(0),a,b,c)=p(v,move(a,b)),
+hanoi(s(0),a,b,c)=p(v,move(b,c)),
+hanoi(s(s(0)),a,b,c)=p(p(p(v,move(b,c)),move(a,b)),move(a,c))

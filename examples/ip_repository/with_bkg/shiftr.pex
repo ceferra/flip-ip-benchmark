@@ -1,0 +1,4 @@
+shiftr(v)=v,
+shiftr(p(v,a))=p(v,a),
+shiftr(p(p(v,b),a))=p(p(v,a),b),
+shiftr(p(p(p(v,c),b),a))=p(p(p(v,b),a),c)

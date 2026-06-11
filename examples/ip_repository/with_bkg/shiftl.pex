@@ -1,0 +1,6 @@
+shiftl(v)=v,
+shiftl(p(v,a))=p(v,a),
+shiftl(p(p(v,b),a))=p(p(v,a),b),
+shiftl(p(p(v,a),b))=p(p(v,b),a),
+shiftl(p(p(p(v,c),b),a))=p(p(p(v,a),c),b),
+shiftl(p(p(p(p(v,d),c),b),a))=p(p(p(p(v,a),d),c),b)

@@ -1,0 +1,5 @@
+leq(0,X)=true<=
+leq(s(X),0)=false<=
+leq(s(X),s(Y))=leq(X,Y)<=
+if(true,X,Y)=X<=
+if(false,X,Y)=Y<=

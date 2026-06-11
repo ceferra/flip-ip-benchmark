@@ -1,0 +1,6 @@
+app(v,X)=X<=
+app(p(Y,X),Z)=p(app(Y,Z),X)<=
+last(p(v,X))=X<=
+last(p(T,X))=last(T)<=
+init(p(v,X))=v<=
+init(p(T,X))=p(init(T),X)<=

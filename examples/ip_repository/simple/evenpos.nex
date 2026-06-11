@@ -1,0 +1,6 @@
+evenpos(v)=p(v,a),
+evenpos(p(v,a))=p(v,a),
+evenpos(p(p(v,b),a))=v,
+evenpos(p(p(v,b),a))=p(v,a),
+evenpos(p(p(p(v,c),b),a))=p(v,c),
+evenpos(p(p(p(p(v,d),c),b),a))=p(p(v,c),a)

@@ -1,0 +1,4 @@
+lasts(v)=p(v,b),
+lasts(p(v,p(p(v,b),a)))=v,
+lasts(p(v,p(p(v,b),a)))=p(v,a),
+lasts(p(p(v,p(p(v,d),c)),p(p(v,b),a)))=p(p(v,b),d)

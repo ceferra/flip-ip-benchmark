@@ -1,0 +1,2 @@
+last(p(v,X))=X<=
+last(p(T,X))=last(T)<=
