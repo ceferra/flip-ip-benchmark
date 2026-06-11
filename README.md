@@ -1,13 +1,14 @@
-# FLIP v0.7 — IP Community Benchmark
+# FLIP v0.7 — Benchmark Suite
 
-Evaluation of the **FLIP** (Functional Logic Inductive Programming) system v0.7 against the standard benchmark problems from the [Inductive Programming Community Repository](https://inductive-programming.org).
+Evaluation of the **FLIP** (Functional Logic Inductive Programming) system v0.7 on two benchmark suites: the original FLIP examples distributed with the system, and problems from the [Inductive Programming Community Repository](https://inductive-programming.org).
 
 **Main author:** [Cèsar Ferri](https://www.upv.es/ficha-personal/cferri) — Universitat Politècnica de València (UPV), DSIC
 
 This repository includes:
 - The original FLIP v0.7.1 source code with a **stack-overflow bug fix**
-- A complete set of benchmark examples (`.pex`, `.nex`, `.ple`) encoding the IP repository problems in FLIP's format
-- Benchmark results
+- All original FLIP example files (`.pex`, `.nex`, `.ple`)
+- IP Community Repository benchmark examples in FLIP's format
+- Full benchmark results for both suites
 
 ---
 
@@ -78,7 +79,7 @@ PUBLIC void borrastat(struct stat *est) {
 
 When FLIP explores complex problems (e.g., `hanoi`, `fib`, `shiftr`) it accumulates thousands of narrowing states in a linked list. Freeing this list causes a **C stack overflow** (signal SIGSTKFLT, exit code 144).
 
-**Fix:** All six affected functions were converted to iterative loops:
+**Fix:** All seven affected functions were converted to iterative loops:
 
 ```c
 /* FIXED — iterative, no stack overflow */
@@ -98,9 +99,75 @@ Functions fixed: `borrastat`, `borraTinter`, `borrasub`, `borrafun`, `borraocu`,
 
 ---
 
-## Benchmark Problems
+## Benchmark 1: Original FLIP Examples
 
-Problems taken from the [IP Community Repository](https://inductive-programming.org/repository.html):
+The problems distributed with the FLIP system. Tested on **falco.dsic.upv.es** (Intel Xeon, 125 GB RAM). Timeout: 60 seconds per problem.
+
+### Simple (no background knowledge)
+
+| Problem | Function | #Ex | Time | Solution |
+|---------|----------|-----|------|---------|
+| `app` | list append | 6 | 0.25s | `app(p(X0,X1),X2) = p(app(X0,X2),X1)` · `app(v,X0) = X0` |
+| `cons` | consecutive equal elements | 11 | 0.15s | `consec(p(p(p(X0,X1),X2),X3)) = consec(p(p(X0,X1),X2))` · `consec(p(p(X0,X1),X1)) = true` |
+| `customer` | list-encoded classification | 13 | 0.15s | 5-rule classifier (children/woman/teacher as positive features) |
+| `drop` | drop first N elements | 6 | 0.06s | `drop(s(X0),p(X1,X2)) = drop(X0,X1)` · `drop(0,X0) = X0` |
+| `even` | even Peano number | 3 | 0.00s | `par(s(s(X0))) = par(X0)` · `par(0) = true` |
+| `gec` | greater-or-equal (Peano) | 8 | 0.02s | `may(s(X0),s(X1)) = may(X0,X1)` · `may(X0,0) = true` |
+| `last` | last element of list | 7 | 0.05s | `last(p(p(X0,X1),X2)) = last(p(X0,X1))` · `last(p(v,X0)) = X0` |
+| `length` | list length | 8 | 0.02s | `length(v)=0` · `length(p(v,X0))=s(length(v))` · `length(p(X0,X1))=s(length(X0))` |
+| `lt` | less-than (Peano) | 6 | 0.04s | `lt(X0,s(s(X1))) = lt(X0,s(X1))` · `lt(X0,s(X0)) = true` |
+| `max` | maximum of two Peano numbers | 11 | 0.12s | `max(0,s(X0))=max(s(X0),0)` · `max(X0,0)=X0` · `max(s(X0),s(X1))=s(max(X0,X1))` |
+| `member` | list membership | 12 | 0.17s | `member(p(p(X0,X1),X2),X3)=member(p(X0,X1),X3)` · `member(p(X0,X1),X1)=true` |
+| `minus` | signed subtraction (Peano) | 12 | 0.08s | `minus(0,X0)=m(minus(X0,0))` · `minus(X0,0)=X0` · `minus(s(X0),s(X1))=minus(X0,X1)` |
+| `mod2` | modulo 2 | 7 | 0.01s | `mod2(s(0))=s(mod2(0))` · `mod2(0)=0` · `mod2(s(s(X0)))=mod2(X0)` |
+| `mod3` | modulo 3 | 7 | 0.02s | `mod3(0)=0` · `mod3(s(0))=s(mod3(0))` · `mod3(s(s(0)))=s(s(mod3(0)))` · `mod3(s(s(s(X0))))=mod3(X0)` |
+| `odd` | odd Peano number | 4 | 0.01s | `odd(s(s(s(X0))))=odd(s(X0))` · `odd(s(0))=true` |
+| `prefix` | list prefix check | 13 | 0.29s | `prefix(p(X0,X1),p(X2,X1))=prefix(X0,X2)` · `prefix(v,X0)=true` |
+| `prod_sum` | sum + product (mixed file) | 16 | 0.13s | ⚠️ Covers all examples; `sum` correct, `prod` rules overfit |
+| `suffix` | list suffix check | 14 | 0.46s | `suffix(X0,p(X1,X2))=suffix(X0,X1)` · `suffix(X0,X0)=true` |
+| `sum` | Peano addition | 10 | 0.04s | `sum(X0,s(X1))=sum(s(X0),X1)` · `sum(X0,0)=X0` |
+| `top` | top of stack | 33 | 0.03s | `top(push(X0,X1))=X1` |
+
+**Summary: 19 solved, 1 partial (prod_sum overfits prod examples).**
+
+### With Background Knowledge
+
+| Problem | BK file | #Ex | Time | Solution |
+|---------|---------|-----|------|---------|
+| `fact` | `prod.ple` (prod, sum) | 4 | 0.00s | ❌ No solution found |
+| `maxl` | `max.ple` | 10 | 0.17s | `maxl(p(p(X0,X1),X2))=maxl(p(X0,max(X2,X1)))` · `maxl(p(v,X0))=X0` |
+| `prod` | `sum.ple` | 5 | 0.03s | `prod(s(X0),X1)=sum(prod(X0,X1),X1)` · `prod(0,X0)=0` |
+| `rev` | `app.ple` | 4 | 0.03s | `rev(p(X0,X1))=app(rev(X0),p(v,X1))` · `rev(v)=v` |
+| `sort` | `ins_sort.ple` | 5 | 0.18s | `sort(p(X0,X1))=inssort(X1,sort(X0))` · `sort(v)=v` |
+| `suml` | `sum.ple` | 11 | 0.13s | `suml(p(p(X0,X1),X2))=suml(p(X0,sum(X1,X2)))` · `suml(p(v,X0))=X0` |
+
+Note: `fact` returns rc=0 but outputs no solution — FLIP exhausts the search space (default 10 induction steps) without covering all examples. Factorial requires nested recursion using `prod` which exceeds the default search depth.
+
+**Summary: 5 solved, 1 no solution (fact).**
+
+### Non-recursive / Classification
+
+| Problem | #Ex | Time | Solution |
+|---------|-----|------|---------|
+| `and` | 4 | 0.00s | `and(false,X0)=and(true,false)` · `and(true,X0)=X0` |
+| `cup` | 6 | 0.24s | `cup(y,up,X0,X1,side,y,X2)=true` · `cup(y,up,X0,X1,n,y,X2)=true` |
+| `enjoy` | 5 | 0.03s | `enjoyst(cloudy,...)=yes` · `enjoyst(sunny,...)=yes` |
+| `if` | 12 | 0.04s | `if(false,X0,X1)=if(true,X1,X0)` · `if(true,X0,X1)=X0` |
+| `lenses` | 24 | 0.10s | 8-rule solution covering all 24 examples |
+| `monks1` | 200+ | >60s | ❌ Timeout |
+| `not` | 2 | 0.00s | `not(true)=false` · `not(false)=true` |
+| `or` | 4 | 0.00s | `or(X0,true)=or(true,false)` · `or(X0,false)=X0` |
+| `playtennis` | 9 | 0.02s | 3-rule classifier (rain+weak, sunny+normal, overcast) |
+
+Note: `monks1` has 200+ positive and 200+ negative examples; the quadratic growth in CRG candidates makes it intractable within the timeout.
+
+**Summary: 8 solved, 1 timeout (monks1).**
+
+---
+
+## Benchmark 2: IP Community Repository
+
+Problems taken from the [IP Community Repository](https://inductive-programming.org/repository.html), encoded in FLIP's term representation. Timeout: 300 seconds per problem.
 
 ### Simple (no background knowledge)
 
@@ -127,11 +194,7 @@ Problems taken from the [IP Community Repository](https://inductive-programming.
 | `hanoi` | Towers of Hanoi move sequence | `app` |
 | `fib` | Fibonacci numbers | `sum` |
 
----
-
-## Results
-
-Tested on **falco.dsic.upv.es** (Intel Xeon, 125 GB RAM) with FLIP compiled from patched source. Timeout: 300 seconds per problem.
+### Results
 
 | Problem | Status | Time | Solution found |
 |---------|--------|------|----------------|
@@ -143,7 +206,7 @@ Tested on **falco.dsic.upv.es** (Intel Xeon, 125 GB RAM) with FLIP compiled from
 | `oddpos` | ✅ Solved | 0.07s | filter odd-indexed elements |
 | `evenpos` | ✅ Solved | 7.15s | filter even-indexed elements |
 | `shiftl` | ✅ Solved | 0.54s | `shiftl(p(X0,X1)) = app(X0,p(v,X1))` |
-| `weave` | ⚠️ Partial | 0.28s | Passes examples, one rule overfits |
+| `weave` | ⚠️ Partial | 0.28s | Passes all examples; one rule contains hardcoded constants |
 | `shiftr` | ❌ Timeout | >300s | Expected: `shiftr(p(X0,X1))=p(p(init(X0),X1),last(X0))` |
 | `swap` | ❌ Timeout | >300s | Expected: `swap(p(T,H))=p(app(init(T),p(v,H)),last(p(T,H)))` |
 | `lasts` | ❌ Timeout | >300s | Expected: `lasts(p(T,X))=p(lasts(T),last(X))` |
@@ -167,43 +230,32 @@ flip-0.7/
 │   ├── crg.c / unific.c
 │   └── makefile
 └── examples/
-    ├── simple/             # original FLIP examples
+    ├── simple/             # original FLIP examples (no BK)
     ├── with_bkg/           # original FLIP examples with BK
+    ├── no_rec/             # original FLIP classification examples
     └── ip_repository/
         ├── simple/         # IP benchmark — no BK
-        │   ├── car.pex / car.nex
-        │   ├── cdr.pex / cdr.nex
-        │   ├── eq.pex / eq.nex
-        │   ├── taken.pex / taken.nex
-        │   ├── switch.pex / switch.nex
-        │   ├── oddpos.pex / oddpos.nex
-        │   ├── evenpos.pex / evenpos.nex
-        │   └── weave.pex / weave.nex
         └── with_bkg/       # IP benchmark — with background knowledge
-            ├── shiftl.{pex,nex,ple}
-            ├── shiftr.{pex,nex,ple}
-            ├── swap.{pex,nex,ple}
-            ├── lasts.{pex,nex,ple}
-            ├── insert.{pex,nex,ple}
-            ├── hanoi.{pex,nex,ple}
-            └── fib.{pex,nex,ple}
 ```
 
-## Reproducing the Benchmark
+## Reproducing the Benchmarks
 
 ```bash
 git clone <this-repo>
 cd flip-0.7/source && make && cp flip ../ && cd ..
 
 FLIP=./flip
+
+# Original FLIP examples
+timeout 60 $FLIP -f examples/simple/app.pex examples/simple/app.nex
+timeout 60 $FLIP -f -b examples/with_bkg/max.ple examples/with_bkg/maxl.pex examples/with_bkg/maxl.nex
+timeout 60 $FLIP -f examples/no_rec/lenses.pex examples/no_rec/lenses.nex
+
+# IP repository benchmark
 S=examples/ip_repository/simple
 B=examples/ip_repository/with_bkg
-
-# Simple problems
 timeout 300 $FLIP -f $S/car.pex $S/car.nex
 timeout 300 $FLIP -f $S/weave.pex $S/weave.nex -u
-
-# With background knowledge
 timeout 300 $FLIP -f -b $B/shiftl.ple $B/shiftl.pex $B/shiftl.nex
 timeout 300 $FLIP -f -b $B/hanoi.ple  $B/hanoi.pex  $B/hanoi.nex
 ```
@@ -214,7 +266,7 @@ Several design decisions were necessary to encode IP benchmark problems for FLIP
 
 1. **v-coincidence:** When `v` (nil) appears in multiple argument positions of the same example, FLIP's CRG generates spurious patterns with shared variables. This was avoided by using lists of length ≥ 2 for inner sublists wherever possible.
 
-2. **Example count:** FLIP works best with 5–8 targeted examples. More examples cause exponential growth in CRG candidates.
+2. **Example count:** FLIP works best with 5–8 targeted examples. More examples cause exponential growth in CRG candidates (see: `monks1` with 200+ examples times out).
 
 3. **Background knowledge scope:** FLIP can use BK functions in synthesized rule RHS but requires BK to be non-recursive or to use `-e` flag for BK expansion within examples.
 
