@@ -1,0 +1,6 @@
+par(s(0))=true,
+par(s(s(s(0))))=true,
+par(s(s(s(s(s(0))))))=true,
+impar(0)=true,
+impar(s(s(0)))=true,
+impar(s(s(s(s(0)))))=true

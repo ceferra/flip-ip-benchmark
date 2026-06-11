@@ -1,0 +1,5 @@
+evenlist(p(v,s(0)))=true,
+evenlist(p(v,s(s(s(0)))))=true,
+evenlist(p(p(v,0),s(0)))=true,
+evenlist(p(p(v,s(s(0))),s(0)))=true,
+evenlist(p(p(v,s(0)),0))=true

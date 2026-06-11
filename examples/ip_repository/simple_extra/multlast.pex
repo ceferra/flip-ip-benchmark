@@ -1,0 +1,7 @@
+multlast(v)=v,
+multlast(p(v,a))=p(v,a),
+multlast(p(p(v,b),a))=p(p(v,b),b),
+multlast(p(p(v,a),b))=p(p(v,a),a),
+multlast(p(p(p(v,c),b),a))=p(p(p(v,c),c),c),
+multlast(p(p(p(v,a),b),c))=p(p(p(v,a),a),a),
+multlast(p(p(p(p(v,d),c),b),a))=p(p(p(p(v,d),d),d),d)

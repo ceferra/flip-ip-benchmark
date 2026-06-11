@@ -1,0 +1,9 @@
+oddslist(v)=v,
+oddslist(p(v,0))=v,
+oddslist(p(v,s(0)))=p(v,s(0)),
+oddslist(p(v,s(s(0))))=v,
+oddslist(p(v,s(s(s(0)))))=p(v,s(s(s(0)))),
+oddslist(p(p(v,s(0)),0))=p(v,s(0)),
+oddslist(p(p(v,0),s(0)))=p(v,s(0)),
+oddslist(p(p(v,s(0)),s(s(0))))=p(v,s(0)),
+oddslist(p(p(v,s(s(0))),s(0)))=p(v,s(0))

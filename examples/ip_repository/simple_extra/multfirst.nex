@@ -1,0 +1,4 @@
+multfirst(p(p(v,b),a))=p(p(v,b),a),
+multfirst(p(p(v,b),a))=p(p(v,b),b),
+multfirst(p(p(p(v,c),b),a))=p(p(p(v,c),c),c),
+multfirst(p(p(p(v,c),b),a))=p(p(p(v,b),b),b)

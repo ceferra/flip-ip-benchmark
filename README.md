@@ -194,7 +194,7 @@ Problems taken from the [IP Community Repository](https://inductive-programming.
 | `hanoi` | Towers of Hanoi move sequence | `app` |
 | `fib` | Fibonacci numbers | `sum` |
 
-### Results
+### Results — original IP set (car, cdr, eq, switch, taken, weave; shiftl, shiftr, swap, lasts, insert, hanoi, fib)
 
 | Problem | Status | Time | Solution found |
 |---------|--------|------|----------------|
@@ -216,6 +216,41 @@ Problems taken from the [IP Community Repository](https://inductive-programming.
 
 **Summary: 8 solved cleanly, 1 partial, 6 timeout.**
 
+### Additional IP repository problems
+
+Several IP repository problems correspond directly to original FLIP examples already benchmarked above (Benchmark 1):
+
+| IP repository name | FLIP example | Result |
+|-------------------|--------------|--------|
+| `add` | `simple/sum` | ✅ 0.04s |
+| `append` | `simple/app` | ✅ 0.25s |
+| `drop` | `simple/drop` | ✅ 0.06s |
+| `even` | `simple/even` (function: `par`) | ✅ 0.00s |
+| `geq` | `simple/gec` (function: `may`) | ✅ 0.02s |
+| `last` | `simple/last` | ✅ 0.05s |
+| `length` | `simple/length` | ✅ 0.02s |
+| `member` | `simple/member` | ✅ 0.17s |
+| `mult` | `with_bkg/prod` | ✅ 0.03s |
+| `odd` | `simple/odd` | ✅ 0.01s |
+| `reverse` | `with_bkg/rev` | ✅ 0.03s |
+| `sort` | `with_bkg/sort` | ✅ 0.18s |
+| `sum` (list sum) | `with_bkg/suml` | ✅ 0.13s |
+
+The following problems were not in the original FLIP distribution and have been added to `examples/ip_repository/simple_extra/`. Tested on **falco.dsic.upv.es** with a 60-second timeout:
+
+| Problem | Description | Status | Time | Solution |
+|---------|-------------|--------|------|---------|
+| `clearblock` | Remove a block and everything above it from a tower | ✅ Solved | 0.17s | `clearblock(p(p(X0,X1),X2),X3)=clearblock(p(X0,X1),X3)` · `clearblock(p(X0,X1),X1)=X0` |
+| `evenlist` | Check whether all elements in a list are even | ✅ Solved | 0.03s | 6-rule program covering all examples |
+| `evenodd` | Even and odd Peano predicates simultaneously | ✅ Solved | 0.01s | `par(s(s(X0)))=par(X0)` · `par(0)=true` · `impar(s(X0))=par(X0)` |
+| `evenslist` | Keep only even elements in a list | ✅ Solved | 0.15s | 5-rule program (filters by Peano parity pattern) |
+| `oddslist` | Keep only odd elements in a list | ✅ Solved | 0.08s | 5-rule program (filters by Peano parity pattern) |
+| `ack` | Ackermann function | ✅ Solved | 0.08s | 4-rule program (overfits training — not fully general) |
+| `multfirst` | Replace every list element with the first | ❌ Timeout | >60s | Requires threading head through recursive calls |
+| `multlast` | Replace every list element with the last | ❌ Timeout | >60s | Requires threading tail through recursive calls |
+
+Note: `ack` and `evenslist`/`oddslist` produce programs that cover all training examples but may not generalize correctly to all inputs — they overfit the given Peano representations. `multfirst` and `multlast` require propagating a value through recursive calls, which exceeds FLIP's default synthesis depth.
+
 ---
 
 ## Repository Structure
@@ -234,8 +269,9 @@ flip-0.7/
     ├── with_bkg/           # original FLIP examples with BK
     ├── no_rec/             # original FLIP classification examples
     └── ip_repository/
-        ├── simple/         # IP benchmark — no BK
-        └── with_bkg/       # IP benchmark — with background knowledge
+        ├── simple/         # IP benchmark — no BK (car, cdr, eq, taken, switch, oddpos, evenpos, weave)
+        ├── with_bkg/       # IP benchmark — with BK (shiftl, shiftr, swap, lasts, insert, hanoi, fib)
+        └── simple_extra/   # Additional IP problems (clearblock, evenlist, evenodd, evenslist, oddslist, ack, multfirst, multlast)
 ```
 
 ## Reproducing the Benchmarks

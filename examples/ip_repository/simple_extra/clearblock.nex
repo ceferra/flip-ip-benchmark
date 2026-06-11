@@ -1,0 +1,4 @@
+clearblock(p(p(v,b),a),a)=p(p(v,b),a),
+clearblock(p(p(p(v,c),b),a),b)=p(p(v,c),b),
+clearblock(p(p(p(v,c),b),a),a)=v,
+clearblock(p(p(p(p(v,d),c),b),a),c)=p(p(v,d),c)

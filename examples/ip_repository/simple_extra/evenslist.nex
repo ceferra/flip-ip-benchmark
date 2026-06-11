@@ -1,0 +1,4 @@
+evenslist(p(v,0))=v,
+evenslist(p(v,s(0)))=p(v,s(0)),
+evenslist(p(p(v,s(0)),s(s(0))))=p(p(v,s(0)),s(s(0))),
+evenslist(p(p(v,0),s(0)))=v
