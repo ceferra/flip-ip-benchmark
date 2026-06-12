@@ -1,5 +1,5 @@
 lasts(v)=v,
-lasts(p(v,p(p(v,b),a)))=p(v,b),
-lasts(p(v,p(p(v,a),b)))=p(v,a),
-lasts(p(p(v,p(p(v,c),b)),p(p(v,b),a)))=p(p(v,c),b),
-lasts(p(p(v,p(p(v,d),c)),p(p(v,b),a)))=p(p(v,d),b)
+lasts(p(v,p(p(p(v,c),b),a)))=p(v,c),
+lasts(p(v,p(p(p(v,a),c),b)))=p(v,a),
+lasts(p(p(v,p(p(p(v,d),c),b)),p(p(p(v,c),b),a)))=p(p(v,d),c),
+lasts(p(p(v,p(p(p(v,e),d),c)),p(p(p(v,c),b),a)))=p(p(v,e),c)

@@ -1,0 +1,2 @@
+fillwith(v,X)=v<=
+fillwith(p(T,H),X)=p(fillwith(T,X),X)<=

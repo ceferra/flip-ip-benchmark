@@ -246,10 +246,25 @@ The following problems were not in the original FLIP distribution and have been 
 | `evenslist` | Keep only even elements in a list | ✅ Solved | 0.15s | 5-rule program (filters by Peano parity pattern) |
 | `oddslist` | Keep only odd elements in a list | ✅ Solved | 0.08s | 5-rule program (filters by Peano parity pattern) |
 | `ack` | Ackermann function | ✅ Solved | 0.08s | 4-rule program (overfits training — not fully general) |
-| `multfirst` | Replace every list element with the first | ❌ Timeout | >60s | Requires threading head through recursive calls |
-| `multlast` | Replace every list element with the last | ❌ Timeout | >60s | Requires threading tail through recursive calls |
+| `multfirst` | Replace every list element with the first | ✅ Solved | 1.3s | `multfirst(p(X0,X1))=p(fillwith(multfirst(X0),X1),X1)` · `multfirst(v)=v` |
+| `multlast` | Replace every list element with the last | ❌ Timeout | >300s | Solution requires `last(T)` twice in RHS; CRG cannot generate it |
 
-Note: `ack` and `evenslist`/`oddslist` produce programs that cover all training examples but may not generalize correctly to all inputs — they overfit the given Peano representations. `multfirst` and `multlast` require propagating a value through recursive calls, which exceeds FLIP's default synthesis depth.
+**Notes:**
+- `ack`, `evenslist`, and `oddslist` produce programs that cover all training examples but may not generalize to all inputs (overfit the given Peano depth).
+- `multfirst` was solved by adding a `fillwith` helper to the BK (`fillwith(v,X)=v` · `fillwith(p(T,H),X)=p(fillwith(T,X),X)`) and reducing to 4 non-symmetric examples. Without `fillwith`, FLIP cannot synthesize the required value-threading pattern.
+- `multlast` requires the synthesized rule to reference `last(X0)` twice in the RHS — a variable-reuse pattern that FLIP's CRG does not generate efficiently even with targeted BK.
+
+### Failure taxonomy
+
+The problems that FLIP cannot solve fall into three structural categories:
+
+| Category | Problems | Root cause |
+|----------|----------|------------|
+| **Variable reuse in RHS** | `shiftr`, `swap`, `fact`, `multlast` | General solution requires the same input variable (or BK call result) to appear ≥2 times in the RHS. FLIP's CRG generates 200+ candidates but not the needed pattern. |
+| **Double recursion** | `fib`, `hanoi` | Rule RHS contains two mutually independent recursive calls. CRG cannot generate two-recursive-call templates. |
+| **Nested list structure** | `lasts` | Input is a list-of-lists; the term nesting causes a combinatorial explosion in CRG candidate generation. |
+| **Guarded conditionals** | `insert` | Rule requires `if(leq(X,Y), ..., ...)` in the RHS — conditional BK composition that FLIP does not support via inverse narrowing. |
+| **Example scale** | `monks1` | 200+ positive/negative examples cause quadratic growth in CRG candidates. |
 
 ---
 
